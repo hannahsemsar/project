@@ -8,10 +8,16 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: false
+    open-in-view: false
   h2:
     console:
       enabled: false
 
 server:
   port: 0
+
+app:
+  jwt:
+    secret: test-secret-key-for-unit-tests-only-must-be-long-enough-for-hs256
+    expiration-ms: 3600000
 

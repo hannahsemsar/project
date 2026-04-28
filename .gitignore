@@ -37,3 +37,11 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+frontend/node_modules/
+frontend/dist/
+
+id_ed25519
+*.pem
+*.key
+.ssh/
