@@ -8,10 +8,11 @@ import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'books', pathMatch: 'full' },
+  { path: '', redirectTo: 'loans', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
-  { path: 'books',   component: BooksComponent,   canActivate: [authGuard] },
-  { path: 'members', component: MembersComponent, canActivate: [authGuard] },
+  { path: 'books',   component: BooksComponent,   canActivate: [adminGuard] },
+  { path: 'members', component: MembersComponent, canActivate: [adminGuard] },
   { path: 'loans',   component: LoansComponent,   canActivate: [authGuard] },
-  { path: 'users',   component: UsersComponent,   canActivate: [adminGuard] }
+  { path: 'users',   component: UsersComponent,   canActivate: [adminGuard] },
+  { path: '**', redirectTo: 'loans' }
 ];

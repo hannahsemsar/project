@@ -8,7 +8,11 @@ export const adminGuard: CanActivateFn = () => {
   if (auth.isLoggedIn() && auth.isAdmin()) {
     return true;
   }
-  router.navigate(['/books']);
+  if (auth.isLoggedIn()) {
+    router.navigate(['/loans']);
+    return false;
+  }
+  router.navigate(['/login']);
   return false;
 };
 

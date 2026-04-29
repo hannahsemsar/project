@@ -186,6 +186,12 @@ tbody tr:hover {
   margin-bottom: 8px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .btn-icon {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -201,6 +207,19 @@ tbody tr:hover {
 }
 
 .btn-icon:hover:not(:disabled) {
+  background: var(--surface-muted);
+  border-color: var(--brand);
+}
+
+.btn-signout {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.btn-signout:hover:not(:disabled) {
   background: var(--surface-muted);
   border-color: var(--brand);
 }

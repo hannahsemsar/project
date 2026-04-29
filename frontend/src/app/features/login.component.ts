@@ -118,7 +118,8 @@ export class LoginComponent {
 
     action$.subscribe({
       next: () => {
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/books';
+        const fallback = this.authService.isAdmin() ? '/books' : '/loans';
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || fallback;
         this.router.navigateByUrl(returnUrl);
       },
       error: (err) => {
