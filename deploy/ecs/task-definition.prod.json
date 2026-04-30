@@ -1,0 +1,70 @@
+{
+  "family": "library-management-app-prod",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::553284493953:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::553284493953:role/libraryAppTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "backend",
+      "image": "553284493953.dkr.ecr.us-east-2.amazonaws.com/library-backend:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "SERVER_PORT", "value": "8080" },
+        { "name": "JPA_DDL_AUTO", "value": "validate" },
+        { "name": "CORS_ALLOWED_ORIGINS", "value": "https://library.example.com" }
+      ],
+      "secrets": [
+        { "name": "DB_URL", "valueFrom": "arn:aws:ssm:us-east-2:553284493953:parameter/library/prod/DB_URL" },
+        { "name": "DB_USERNAME", "valueFrom": "arn:aws:ssm:us-east-2:553284493953:parameter/library/prod/DB_USERNAME" },
+        { "name": "DB_PASSWORD", "valueFrom": "arn:aws:ssm:us-east-2:553284493953:parameter/library/prod/DB_PASSWORD" },
+        { "name": "JWT_SECRET", "valueFrom": "arn:aws:ssm:us-east-2:553284493953:parameter/library/prod/JWT_SECRET" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/library-management/prod",
+          "awslogs-region": "us-east-2",
+          "awslogs-stream-prefix": "backend"
+        }
+      }
+    },
+    {
+      "name": "frontend",
+      "image": "553284493953.dkr.ecr.us-east-2.amazonaws.com/library-frontend:latest",
+      "essential": true,
+      "environment": [
+        { "name": "BACKEND_UPSTREAM", "value": "http://127.0.0.1:8080" }
+      ],
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "protocol": "tcp"
+        }
+      ],
+      "dependsOn": [
+        {
+          "containerName": "backend",
+          "condition": "START"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/library-management/prod",
+          "awslogs-region": "us-east-2",
+          "awslogs-stream-prefix": "frontend"
+        }
+      }
+    }
+  ]
+}
+
